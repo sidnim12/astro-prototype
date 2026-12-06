@@ -2,7 +2,7 @@
 
 [Back to the quick start](../README.md)
 
-A working Python batch pipeline and Streamlit dashboard for products with zero sales history. Each SKU receives eight weekly forecasts, calibrated weekly intervals, weighted comparable evidence, an initial order, cost sensitivity, and a comparable-replacement challenge.
+A working Python batch pipeline and Streamlit-hosted React dashboard for products with zero sales history. Each SKU receives eight weekly forecasts, calibrated weekly intervals, weighted comparable evidence, an initial order, cost sensitivity, and a comparable-replacement challenge. The [interface guide](INTERFACE.md) covers the animated UI, explanations, themes and browser tests.
 
 **SYNTHETIC DEMO:** the starting repository contained only a README. No official SKU/sales files, organizer evaluator, submission schema, or hidden actuals were supplied. No official score or submission format is claimed.
 
@@ -96,7 +96,7 @@ The integer optimizer minimizes weighted `shortage_cost*max(D-Q,0) + leftover_co
 
 Review score = 2 × any fallback/missing-data flag + weighted distance + mean weekly width / mean weekly forecast + 3 × relative order change after replacement. The width ratio is only a diagnostic, not an eight-week interval. Replacement drops the nearest comparable and inserts the next eligible match; without a spare, it uses leave-one-out, or reports unavailable for a singleton. Top ten rows have unique IDs, reasons, removed/added matches and original/revised buys.
 
-The dashboard uses the same `zenith.ordering.recommend` as the CLI. It includes the entire batch/downloads, SKU forecast band, comparables and contribution evidence, penalty controls, replacement comparison, review queue, historical stable/fragile examples, and evaluation provenance. A replacement recomputes order/scenario cost while the chart retains the labeled saved calibrated forecast.
+The dashboard uses the same `zenith.ordering.recommend` as the CLI through `zenith/ui.py`. React, Motion and Recharts provide the interface inside a Streamlit v2 component. It includes the entire batch/downloads, SKU forecast band, comparables and contribution evidence, penalty controls, replacement comparison, review queue, historical stable/fragile examples, evaluation provenance, term explanations and About/GitHub links. A replacement recomputes order/scenario cost while the chart retains the labeled saved calibrated forecast.
 
 ## Artifacts and verification
 

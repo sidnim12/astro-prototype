@@ -1,5 +1,7 @@
 # Zenith RT-04 verification — 2026-12-05
 
+**Interface update, 2026-12-06:** the `test` branch adds the Streamlit-hosted React interface, light/dark themes, explanations and real-app README screenshots. The current suite has 35 Python tests plus 7 browser scenarios; see [interface verification](docs/INTERFACE.md#verification-2026-12-06). The historical measurements below are unchanged.
+
 All numbers below are **synthetic**, using seed 404. No official evaluation was possible because official data, submission schema and evaluator were absent. The later-added `Zenith.pdf` is a proposal, with no machine-readable data or evaluator contract; it was inspected and left unchanged.
 
 ## Data and chronology

@@ -7,3 +7,6 @@ outputs/
 data/synthetic/
 pytest-cache-files-*/
 .test_tmp/
+frontend/node_modules/
+frontend/test-results/
+frontend/playwright-report/

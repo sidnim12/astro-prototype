@@ -1,8 +1,13 @@
-![Zenith — plan the first buy with an eight-week sales forecast](docs/assets/zenith-banner.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/zenith-home-dark.png">
+  <img src="docs/assets/zenith-home-light.png" alt="Actual Zenith app: overview, eight-week forecast, and suggested first buy">
+</picture>
+
+*A screenshot of the running app. The README uses the same interface you will open.*
 
 Forecast sales for a new product. See the similar products behind the forecast. Decide how much to order.
 
-**Python · pandas · NumPy · Streamlit · Plotly**
+**Python · Streamlit · React · Motion · Recharts**
 
 > **Demo data only.** Results use synthetic retail data. Official datasets and evaluation files have not been supplied.
 
@@ -16,6 +21,8 @@ cd C:\Siddu\H\Zenith
 ```
 
 Open **[http://127.0.0.1:8501](http://127.0.0.1:8501)**. Keep the terminal open; press **Ctrl+C** to stop.
+
+The React interface and Inter font are bundled locally. You do not need a separate frontend server or Node.js to run it.
 
 <details>
 <summary><strong>First time on another computer? Set up here.</strong></summary>
@@ -43,16 +50,26 @@ This creates data, trains and checks the model, then saves forecasts and orders.
 
 ## Try the dashboard
 
-| Tab | What to do |
+| Page | What to do |
 |---|---|
-| **Batch** | Browse all 150 products and download the results. |
-| **SKU detail** | Pick a product, inspect its forecast and compare similar launches. |
+| **Overview** | Get a quick introduction and see how the prototype works. |
+| **Forecasts → All products** | Search all 150 products, filter by category, and download results. |
+| **Forecasts → Product studio** | Inspect a forecast, change penalties, and challenge a comparable. |
 | **Buyer review** | See the 10 products that most need a closer look. |
-| **Evaluation** | Compare model performance with the category-average baseline. |
+| **Results** | Compare model quality, order costs, and data provenance. |
+| **Quick guide** | Click SKU, KNN, forecast error, or another term for a short explanation and example. |
+| **About** | Understand the project and open its GitHub repository. |
 
-**Try this:** in **SKU detail**, increase the shortage penalty. Watch the order quantity change. Then turn on the comparable-replacement checkbox to challenge the recommendation.
+**Try this:** open **Forecasts → Product studio**, increase the shortage penalty, and watch the order change. Turn on **Use replacement** to see what happens when one comparable changes.
 
-![Synthetic demo scope: 150 new products, 8 forecast weeks, 10 products to review](docs/assets/demo-banner.svg)
+Use the **sun/moon button** for light or dark mode and the **pause button** to reduce animation. System reduced-motion preferences are respected too.
+
+<details>
+<summary><strong>See the actual product workspace</strong></summary>
+
+![The running Zenith product studio in dark mode, with a forecast and working order calculator](docs/assets/zenith-product-studio.png)
+
+</details>
 
 ## Useful commands
 
@@ -78,7 +95,7 @@ Look in **`outputs/demo/`** after running the demo.
 
 ## Verified demo results
 
-**25 tests passed · 1,200 forecast rows · 150 orders · 10 review entries**
+**35 Python tests + 7 browser tests passed · 1,200 forecast rows · 150 orders · 10 review entries**
 
 On 400 historical test products, using **synthetic data**:
 
@@ -102,6 +119,7 @@ The order optimizer does not always beat ordering the forecast total. See the [f
 ## Go deeper
 
 - [Technical guide](docs/TECHNICAL.md) — data format, model, chronology, intervals and individual pipeline commands.
+- [Interface guide](docs/INTERFACE.md) — React development, browser testing, accessibility and screenshot capture.
 - [Verification report](VERIFICATION.md) — measured results, buyer examples and limitations.
 - [Model configuration](config.example.json) — feature weights, coverage and order penalties.
 - [Data adapter](adapter.example.json) — map your own files and column names.

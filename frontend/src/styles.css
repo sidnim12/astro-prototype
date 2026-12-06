@@ -1,0 +1,487 @@
+:host { display: block; }
+.zenith-app { --bg:#f8fafb; --surface:#fff; --surface-alt:#f1f5f6; --text:#142b35; --muted:#60727d; --faint:#85959d; --border:#e0e8ec; --accent:#087f70; --accent-bright:#12a68a; --accent-soft:#e5f5ef; --accent-text:#066e5f; --amber:#956119; --amber-soft:#fbf1df; --shadow:0 16px 46px #1638450b; --hero:#f4f9f7; --glow:#a1e6ce; --header:rgba(255,255,255,.92); --white:#fff; height:100dvh; min-height:400px; width:100%; overflow-y:auto; overflow-x:clip; scrollbar-gutter:stable; background:var(--bg); color:var(--text); color-scheme:light; font:400 14px/1.6 'Zenith Inter',Inter,'Segoe UI',sans-serif; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+.zenith-app[data-theme=dark] { --bg:#0d181e; --surface:#14232b; --surface-alt:#1a2d36; --text:#e6eff2; --muted:#a0b4bf; --faint:#8299a5; --border:#2a3d46; --accent:#5bd6b7; --accent-bright:#7be8ca; --accent-soft:#193b35; --accent-text:#85e6cc; --amber:#e7bb73; --amber-soft:#3b3123; --shadow:0 16px 46px #0002; --hero:#0e2026; --glow:#145b50; --header:rgba(13,24,30,.94); --white:#092a22; color-scheme:dark; }
+.zenith-app *, .zenith-app *::before, .zenith-app *::after { box-sizing:border-box; }
+.zenith-app button,.zenith-app input,.zenith-app select { font:inherit; color:inherit; }
+.zenith-app button { cursor:pointer; }
+.zenith-app button:disabled { cursor:not-allowed; opacity:.4; }
+.zenith-app a { color:inherit; text-decoration:none; }
+.zenith-app button, .zenith-app a, .zenith-app input, .zenith-app select, .zenith-app summary { -webkit-tap-highlight-color:transparent; }
+.zenith-app :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.zenith-app main:focus { outline:none; }
+.zenith-app h1,.zenith-app h2,.zenith-app h3,.zenith-app p { margin:0; }
+.zenith-app h1,.zenith-app h2,.zenith-app h3 { color:var(--text); line-height:1.2; letter-spacing:-.035em; }
+.zenith-app h1 { font-size:40px; font-weight:650; }
+.zenith-app h2 { font-size:22px; font-weight:600; }
+.zenith-app h3 { font-size:17px; font-weight:600; }
+.zenith-app p { color:var(--muted); }
+.zenith-app svg { flex-shrink:0; }
+.zenith-app .content-width { width:min(1224px,calc(100% - 96px)); margin-inline:auto; }
+.zenith-app .small { font-size:12px; }
+.zenith-app .muted { color:var(--muted); }
+.zenith-app .mono { font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+.zenith-app .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.zenith-app .eyebrow { display:flex; align-items:center; gap:8px; font-size:10px; line-height:1.5; font-weight:650; letter-spacing:.16em; color:var(--accent-text); }
+.zenith-app .accent-text { color:var(--accent); }
+.zenith-app .skip-link { position:absolute; left:20px; top:-100px; z-index:100; background:var(--surface); padding:12px; border:2px solid var(--accent); }
+.zenith-app .skip-link:focus { top:8px; }
+.zenith-app .status-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 9%,transparent); }
+.zenith-app .button { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:43px; padding:11px 18px; border:1px solid transparent; border-radius:8px; font-size:12px; font-weight:600; white-space:nowrap; transition:background .2s,box-shadow .2s,transform .2s; text-decoration:none; line-height:1.5; }
+.zenith-app .button.primary { background:var(--accent); color:var(--white); box-shadow:0 4px 12px #087f7016; }
+.zenith-app .button.primary:hover { background:var(--accent-bright); transform:translateY(-2px); }
+.zenith-app .button.secondary { background:var(--surface); border-color:var(--border); color:var(--text); }
+.zenith-app .button.secondary:hover { background:var(--surface-alt); border-color:var(--accent); }
+.zenith-app .button.ghost { background:transparent; color:var(--muted); }
+.zenith-app .button.ghost:hover { background:var(--accent-soft); color:var(--accent-text); }
+.zenith-app .button.compact { min-height:35px; padding:8px 12px; font-size:11px; }
+.zenith-app .icon-button { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; padding:0; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--muted); transition:background .2s,color .2s; }
+.zenith-app .icon-button:hover { color:var(--text); background:var(--surface-alt); }
+.zenith-app .badge { display:inline-flex; align-items:center; padding:4px 9px; border:1px solid var(--border); border-radius:5px; background:var(--surface-alt); color:var(--muted); font-size:10px; font-weight:550; line-height:1.4; white-space:nowrap; }
+.zenith-app .badge.green { color:var(--accent-text); border-color:color-mix(in srgb,var(--accent) 15%,transparent); background:var(--accent-soft); }
+.zenith-app .badge.amber { color:var(--amber); background:var(--amber-soft); border-color:color-mix(in srgb,var(--amber) 20%,transparent); }
+.zenith-app .topbar { position:sticky; top:0; z-index:30; background:var(--header); backdrop-filter:blur(18px); border-bottom:1px solid var(--border); }
+.zenith-app .topbar-inner { display:flex; height:78px; align-items:center; justify-content:space-between; gap:24px; padding-inline:40px; max-width:1520px; margin:auto; }
+.zenith-app .brand { display:flex; gap:11px; align-items:center; padding:0; border:0; background:none; text-align:left; color:var(--accent); }
+.zenith-app .brand>span { color:var(--text); font-size:18px; font-weight:750; letter-spacing:.12em; line-height:1.3; }
+.zenith-app .brand small { display:block; font-size:7px; letter-spacing:.14em; color:var(--muted); font-weight:600; margin-top:3px; }
+.zenith-app .navigation { display:flex; align-items:center; gap:3px; }
+.zenith-app .navigation button { position:relative; padding:9px 12px; border:0; border-radius:6px; background:none; color:var(--muted); font-size:11px; font-weight:550; white-space:nowrap; }
+.zenith-app .navigation button>span:not(.nav-active) { position:relative; z-index:1; }
+.zenith-app .navigation button:hover { color:var(--accent); }
+.zenith-app .navigation button.active { color:var(--accent-text); }
+.zenith-app .nav-active { position:absolute; inset:0; border-radius:6px; background:var(--accent-soft); }
+.zenith-app .header-actions { display:flex; align-items:center; gap:6px; }
+.zenith-app .header-divider { height:22px; width:1px; background:var(--border); margin:0 10px; }
+.zenith-app .environment-badge { display:flex; align-items:center; gap:7px; font-size:10px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.zenith-app .environment-badge span { width:5px; height:5px; border-radius:50%; background:var(--accent); }
+.zenith-app .mobile-menu { display:none; }
+.zenith-app .scroll-progress { position:absolute; bottom:-1px; left:0; width:100%; height:2px; background:var(--accent); transform-origin:left; }
+.zenith-app .data-status { display:flex; align-items:center; justify-content:center; gap:11px; font-size:10px; padding:9px 20px; background:var(--surface); color:var(--muted); border-bottom:1px solid var(--border); }
+.zenith-app .status-separator { color:var(--faint); }
+.zenith-app .data-status button { display:flex; align-items:center; gap:4px; color:var(--accent-text); border:0; padding:0 0 0 8px; background:transparent; font-size:10px; }
+.zenith-app .hero { position:relative; overflow:hidden; background:var(--hero); border-bottom:1px solid var(--border); }
+.zenith-app .hero-grid { position:absolute; inset:0; opacity:.4; background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px); background-size:64px 64px; mask-image:linear-gradient(90deg,transparent 20%,#000); }
+.zenith-app .ambient { position:absolute; border-radius:50%; filter:blur(85px); pointer-events:none; opacity:.4; }
+.zenith-app .ambient-one { width:460px; height:460px; background:var(--glow); right:7%; top:-120px; animation:drift 18s ease-in-out infinite alternate; }
+.zenith-app .ambient-two { width:270px; height:270px; background:var(--glow); left:34%; bottom:-160px; opacity:.2; animation:drift 23s ease-in-out infinite alternate-reverse; }
+.zenith-app .hero-inner { position:relative; display:grid; grid-template-columns:1.05fr 1fr; gap:80px; align-items:center; padding-block:76px 80px; min-height:620px; }
+.zenith-app .hero-copy h1 { font-size:clamp(43px,4.5vw,65px); line-height:1.08; font-weight:650; letter-spacing:-.055em; margin:24px 0 24px; }
+.zenith-app .hero-copy>p { max-width:440px; font-size:14px; line-height:1.85; }
+.zenith-app .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:29px; }
+.zenith-app .hero-footnote { display:flex; align-items:center; gap:7px; font-size:10px; color:var(--muted); margin-top:23px; }
+.zenith-app .hero-glossary { display:flex; align-items:center; gap:9px; margin-top:17px; color:var(--muted); font-size:11px; flex-wrap:wrap; }
+.zenith-app .hero-visual { position:relative; padding-block:5px 35px; min-width:0; }
+.zenith-app .preview-orbit { position:absolute; inset:-32px -30px 2px; border:1px solid color-mix(in srgb,var(--accent) 20%,transparent); border-radius:28px; transform:rotate(-5deg); }
+.zenith-app .forecast-preview { position:relative; border:1px solid var(--border); background:var(--surface); border-radius:13px; box-shadow:0 22px 60px #143a3d12; overflow:hidden; }
+.zenith-app .preview-top { display:flex; gap:12px; align-items:center; padding:23px 24px 0; }
+.zenith-app .preview-top>.badge { margin-left:auto; }
+.zenith-app .preview-top h3 { font-size:14px; margin-top:4px; letter-spacing:-.01em; }
+.zenith-app .preview-top h3 span { color:var(--faint); font-size:11px; font-weight:400; }
+.zenith-app .product-symbol { display:flex; align-items:center; justify-content:center; width:43px; height:43px; border-radius:10px; background:var(--accent-soft); color:var(--accent); flex-shrink:0; }
+.zenith-app .preview-demand { display:flex; flex-direction:column; padding:22px 25px 2px; }
+.zenith-app .preview-demand strong { font-size:34px; font-weight:600; line-height:1.5; letter-spacing:-.04em; }
+.zenith-app .preview-demand strong span { font-size:13px; font-weight:400; color:var(--muted); letter-spacing:0; }
+.zenith-app .forecast-chart { height:300px; width:100%; min-width:0; }
+.zenith-app .chart-compact { height:185px; padding:0 10px; }
+.zenith-app .chart-legend { display:flex; gap:20px; justify-content:center; align-items:center; font-size:9px; color:var(--muted); padding:13px 10px; }
+.zenith-app .chart-legend span { display:flex; align-items:center; gap:6px; }
+.zenith-app .chart-legend i { width:16px; height:2px; background:var(--accent); }
+.zenith-app .chart-legend i.range { height:8px; background:color-mix(in srgb,var(--accent) 18%,transparent); border:1px solid color-mix(in srgb,var(--accent) 25%,transparent); border-radius:2px; }
+.zenith-app .chart-tooltip { background:var(--surface); border:1px solid var(--border); padding:13px; border-radius:8px; box-shadow:var(--shadow); color:var(--text); min-width:200px; font-size:11px; }
+.zenith-app .chart-tooltip>strong { display:block; margin-bottom:7px; }
+.zenith-app .chart-tooltip span { display:flex; justify-content:space-between; gap:15px; color:var(--muted); }
+.zenith-app .chart-tooltip b { color:var(--text); font-weight:500; }
+.zenith-app .preview-footer { display:flex; justify-content:space-between; align-items:center; padding:12px 24px; border-top:1px solid var(--border); background:var(--surface-alt); }
+.zenith-app .preview-footer>span { display:flex; align-items:center; gap:9px; font-size:10px; color:var(--muted); }
+.zenith-app .preview-footer button { background:transparent; padding:0; border:0; display:flex; color:var(--accent); }
+.zenith-app .floating-buy { position:absolute; bottom:4px; right:-16px; display:flex; gap:12px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:15px 17px; box-shadow:var(--shadow); animation:bob 7s ease-in-out infinite; }
+.zenith-app .round-icon { width:34px; height:34px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center; border-radius:50%; }
+.zenith-app .floating-buy>div:nth-child(2) { display:flex; flex-direction:column; }
+.zenith-app .floating-buy>div>span { font-size:9px; color:var(--muted); }
+.zenith-app .floating-buy strong { font-size:18px; font-weight:600; }
+.zenith-app .tiny-pill { font-size:8px; background:var(--surface-alt); color:var(--muted); padding:3px 6px; border-radius:4px; margin-left:10px; }
+.zenith-app .floating-evidence { position:absolute; left:-28px; top:-15px; background:var(--surface); box-shadow:var(--shadow); border:1px solid var(--border); border-radius:7px; padding:9px 12px; display:flex; align-items:center; gap:8px; color:var(--accent-text); font-size:10px; animation:bob 8s ease-in-out infinite reverse; }
+.zenith-app .hero-bottom { position:relative; display:flex; align-items:center; justify-content:space-between; padding-bottom:20px; color:var(--muted); font-size:9px; }
+.zenith-app .hero-bottom>span:first-child { letter-spacing:.12em; font-weight:600; }
+.zenith-app .scroll-cue { display:flex; align-items:center; gap:7px; }
+.zenith-app .stats-section { display:grid; grid-template-columns:repeat(4,1fr); padding-block:39px; border-bottom:1px solid var(--border); }
+.zenith-app .landing-stat { display:flex; flex-direction:column; align-items:center; gap:2px; border-right:1px solid var(--border); }
+.zenith-app .stats-section>div:last-child .landing-stat { border-right:0; }
+.zenith-app .landing-stat strong { font-size:33px; font-weight:600; letter-spacing:-.045em; }
+.zenith-app .landing-stat span { font-size:11px; color:var(--muted); }
+.zenith-app .method-section { padding-block:85px; scroll-margin-top:100px; }
+.zenith-app .section-heading { margin-bottom:35px; }
+.zenith-app .section-heading h2,.zenith-app .evidence-section h2 { font-size:38px; font-weight:600; margin-top:14px; line-height:1.15; }
+.zenith-app .section-heading p { font-size:13px; margin-top:15px; }
+.zenith-app .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.zenith-app .feature-grid>div { height:100%; }
+.zenith-app .feature-card { border:1px solid var(--border); border-radius:12px; background:var(--surface); padding:26px; height:100%; transition:box-shadow .25s,border-color .25s,transform .25s; }
+.zenith-app .feature-card:hover { box-shadow:var(--shadow); border-color:color-mix(in srgb,var(--accent) 35%,var(--border)); transform:translateY(-5px); }
+.zenith-app .feature-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+.zenith-app .feature-top>span { font-size:11px; color:var(--faint); }
+.zenith-app .feature-icon { display:grid; place-items:center; width:45px; height:45px; border-radius:10px; background:var(--accent-soft); color:var(--accent); }
+.zenith-app .feature-card h3 { margin-bottom:13px; font-size:19px; }
+.zenith-app .feature-card p { font-size:12px; line-height:1.9; }
+.zenith-app .evidence-section { display:grid; grid-template-columns:1fr 1fr; gap:100px; align-items:center; padding-block:35px 90px; }
+.zenith-app .section-copy { font-size:13px; line-height:1.9; margin:22px 0 25px; max-width:440px; }
+.zenith-app .evidence-note { margin-top:22px; max-width:400px; line-height:1.8; }
+.zenith-app .comparison-stack { display:grid; gap:15px; }
+.zenith-app .example-card { border:1px solid var(--border); border-radius:11px; padding:22px 24px; background:var(--surface); box-shadow:var(--shadow); }
+.zenith-app .example-card.fragile { margin-left:30px; }
+.zenith-app .example-card-head { display:flex; gap:12px; align-items:center; }
+.zenith-app .example-icon { color:var(--accent); }
+.zenith-app .fragile .example-icon { color:var(--amber); }
+.zenith-app .example-card-head>div { display:flex; flex-direction:column; }
+.zenith-app .example-card-head strong { font-size:12px; font-weight:600; }
+.zenith-app .example-card-head>div>span { font-size:10px; color:var(--muted); }
+.zenith-app .example-card-head>.badge { margin-left:auto; }
+.zenith-app .order-comparison { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-top:20px; }
+.zenith-app .order-comparison>div { display:flex; flex-direction:column; }
+.zenith-app .order-comparison span { font-size:10px; color:var(--muted); }
+.zenith-app .order-comparison strong { font-size:31px; line-height:1.4; font-weight:550; letter-spacing:-.03em; }
+.zenith-app .order-comparison>svg { color:var(--faint); }
+.zenith-app .example-caption { margin-top:10px; color:var(--muted); font-size:10px; border-top:1px solid var(--border); padding-top:12px; }
+.zenith-app .results-strip { padding-bottom:70px; }
+.zenith-app .results-inner { padding:30px; border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:space-between; gap:25px; background:var(--surface); }
+.zenith-app .results-inner h2 { font-size:22px; margin-top:9px; }
+.zenith-app .results-inner p { font-size:10px; margin-top:9px; }
+.zenith-app .result-compare { display:flex; gap:28px; }
+.zenith-app .result-compare>div { display:flex; flex-direction:column; }
+.zenith-app .result-compare strong { font-size:29px; font-weight:550; letter-spacing:-.03em; }
+.zenith-app .result-compare>div:first-child strong { color:var(--accent); }
+.zenith-app .result-compare span { font-size:9px; color:var(--muted); }
+.zenith-app .final-cta { display:flex; align-items:center; justify-content:space-between; padding:45px 50px; border:1px solid color-mix(in srgb,var(--accent) 15%,transparent); border-radius:14px; background:var(--accent-soft); }
+.zenith-app .final-cta>div>svg { color:var(--accent); margin-bottom:15px; }
+.zenith-app .final-cta h2 { font-size:34px; line-height:1.2; }
+.zenith-app .final-cta p { font-size:12px; margin-top:13px; }
+.zenith-app .landing-footer,.zenith-app .workspace-footer { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:35px; font-size:10px; color:var(--muted); }
+.zenith-app .wordmark { font-size:13px; letter-spacing:.1em; font-weight:700; color:var(--text); }
+.zenith-app .wordmark span { font-size:10px; font-weight:400; color:var(--muted); }
+.zenith-app .landing-footer button,.zenith-app .workspace-footer button,.zenith-app .workspace-footer a { display:flex; align-items:center; gap:6px; background:none; border:0; padding:0; color:var(--muted); font-size:10px; }
+.zenith-app .workspace { padding-block:42px 20px; min-height:calc(100dvh - 210px); }
+.zenith-app .page-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:28px; }
+.zenith-app .page-heading h1 { font-size:34px; margin:9px 0 10px; }
+.zenith-app .page-heading p { font-size:12px; max-width:650px; }
+.zenith-app .download-menu { position:relative; flex-shrink:0; z-index:10; }
+.zenith-app .download-menu>summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:9px; border:1px solid var(--border); background:var(--surface); padding:10px 14px; border-radius:7px; font-size:11px; font-weight:500; }
+.zenith-app .download-popover { position:absolute; top:calc(100% + 8px); right:0; padding:8px; border:1px solid var(--border); border-radius:10px; background:var(--surface); box-shadow:var(--shadow); min-width:235px; display:grid; gap:5px; }
+.zenith-app .download-popover .button { justify-content:flex-start; }
+.zenith-app .workspace-tabs { display:flex; gap:5px; border-bottom:1px solid var(--border); margin-bottom:25px; }
+.zenith-app .workspace-tabs button { display:flex; align-items:center; gap:8px; background:none; border:0; border-bottom:2px solid transparent; padding:12px 16px; font-size:12px; color:var(--muted); }
+.zenith-app .workspace-tabs button[aria-selected=true] { color:var(--accent); border-color:var(--accent); }
+.zenith-app .workspace-tabs button>span { background:var(--surface-alt); padding:1px 6px; font-size:10px; border-radius:4px; }
+.zenith-app .metrics-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:26px; }
+.zenith-app .metric-card { background:var(--surface); border:1px solid var(--border); padding:21px 24px; border-radius:10px; display:flex; flex-direction:column; }
+.zenith-app .metric-label { display:flex; justify-content:space-between; gap:12px; font-size:11px; color:var(--muted); }
+.zenith-app .metric-label>svg { color:var(--accent); }
+.zenith-app .metric-card>strong { font-size:32px; font-weight:600; letter-spacing:-.04em; margin:8px 0 3px; }
+.zenith-app .panel { border:1px solid var(--border); border-radius:11px; background:var(--surface); margin-bottom:23px; overflow:visible; min-width:0; }
+.zenith-app .panel-heading { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:23px 24px 18px; }
+.zenith-app .panel-heading h2 { font-size:16px; letter-spacing:-.02em; }
+.zenith-app .panel-heading p { font-size:11px; margin-top:6px; }
+.zenith-app .panel>.chart-note,.zenith-app .panel>.disclosure { margin:0 24px 18px; }
+.zenith-app .select-field { display:flex; flex-direction:column; gap:5px; font-size:10px; color:var(--muted); }
+.zenith-app select { width:100%; background:var(--surface); border:1px solid var(--border); border-radius:7px; padding:10px 31px 10px 12px; font-size:11px; min-height:38px; }
+.zenith-app option { background:var(--surface); }
+.zenith-app .table-tools { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:0 24px 18px; }
+.zenith-app .table-explainer { padding:0 24px 18px; font-size:12px; line-height:1.8; }
+.zenith-app .search-input { display:flex; align-items:center; gap:9px; border:1px solid var(--border); background:var(--bg); border-radius:7px; padding:0 11px; max-width:400px; width:100%; color:var(--muted); }
+.zenith-app .search-input input { background:none; border:0; padding:10px 0; outline:none; width:100%; font-size:11px; color:var(--text); min-width:0; }
+.zenith-app .search-input:focus-within { outline:2px solid var(--accent); }
+.zenith-app input::placeholder { color:var(--faint); }
+.zenith-app .table-scroll { width:100%; overflow-x:auto; }
+.zenith-app table { width:100%; border-collapse:collapse; font-size:11px; text-align:left; }
+.zenith-app th { background:var(--surface-alt); font-size:10px; font-weight:500; color:var(--muted); border-block:1px solid var(--border); white-space:nowrap; }
+.zenith-app th,.zenith-app td { padding:13px 20px; }
+.zenith-app td { border-bottom:1px solid var(--border); color:var(--text); vertical-align:middle; }
+.zenith-app tr:last-child td { border-bottom:0; }
+.zenith-app th button { border:0; background:none; display:flex; gap:8px; align-items:center; padding:0; font-size:inherit; color:inherit; }
+.zenith-app th button>svg { opacity:.5; }
+.zenith-app tbody tr:hover { background:color-mix(in srgb,var(--accent-soft) 30%,transparent); }
+.zenith-app .product-link { display:flex; align-items:center; gap:10px; border:0; background:none; text-align:left; padding:0; }
+.zenith-app .product-link>span:last-child { display:flex; flex-direction:column; }
+.zenith-app .product-link strong { font-weight:600; font-size:11px; color:var(--accent-text); }
+.zenith-app .product-link small { color:var(--muted); font-size:9px; margin-top:2px; }
+.zenith-app .mini-product { width:32px; height:32px; display:grid; place-items:center; border:1px solid var(--border); border-radius:7px; color:var(--muted); background:var(--surface); }
+.zenith-app .table-pagination { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:12px 20px; color:var(--muted); font-size:10px; border-top:1px solid var(--border); }
+.zenith-app .table-pagination>div { display:flex; align-items:center; gap:10px; }
+.zenith-app .empty-state { padding:40px; text-align:center; color:var(--muted); }
+.zenith-app .empty-state h3 { margin:8px; }
+.zenith-app .page-note { display:flex; gap:8px; align-items:center; font-size:10px; margin-top:18px; }
+.zenith-app .product-header { display:flex; align-items:center; justify-content:space-between; gap:22px; margin-bottom:23px; }
+.zenith-app .product-title { display:flex; align-items:center; gap:13px; }
+.zenith-app .product-title h2 { font-size:22px; }
+.zenith-app .product-title h2>span { color:var(--muted); font-weight:400; }
+.zenith-app .product-title p { font-size:10px; margin-top:6px; }
+.zenith-app .product-header>.select-field { min-width:205px; }
+.zenith-app .studio-main { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(285px,1fr); gap:23px; align-items:start; margin-bottom:23px; }
+.zenith-app .studio-main>.panel { margin-bottom:0; }
+.zenith-app .forecast-total { display:flex; flex-direction:column; padding:0 24px; }
+.zenith-app .forecast-total>span { font-size:11px; color:var(--muted); }
+.zenith-app .forecast-total>strong { font-size:31px; font-weight:600; letter-spacing:-.04em; }
+.zenith-app .forecast-total small { font-size:12px; font-weight:400; color:var(--muted); letter-spacing:0; }
+.zenith-app .chart-note { font-size:10px; line-height:1.8; padding-top:10px; }
+.zenith-app .studio-main .chart-legend { padding-top:6px; }
+.zenith-app .buy-panel { padding:25px; background:var(--surface); border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border)); border-radius:11px; box-shadow:var(--shadow); }
+.zenith-app .buy-panel>h2 { margin:12px 0 9px; font-size:23px; }
+.zenith-app .buy-panel>p { font-size:11px; }
+.zenith-app .penalty-inputs { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:22px 0 9px; }
+.zenith-app .penalty-inputs label { display:flex; flex-direction:column; gap:8px; font-size:10px; color:var(--muted); }
+.zenith-app .penalty-inputs input { border:1px solid var(--border); background:var(--bg); border-radius:7px; padding:10px; width:100%; min-width:0; font-size:17px; font-weight:550; color:var(--text); }
+.zenith-app .buy-answer { background:var(--accent-soft); padding:21px; margin:21px 0; border-radius:8px; }
+.zenith-app .buy-answer>span { color:var(--accent-text); font-size:11px; }
+.zenith-app .buy-answer strong { display:block; font-size:43px; font-weight:600; letter-spacing:-.045em; line-height:1.7; }
+.zenith-app .buy-answer small { font-size:12px; font-weight:400; margin-left:8px; letter-spacing:0; color:var(--muted); }
+.zenith-app .buy-answer p { font-size:10px; }
+.zenith-app .sensitivity>span { font-size:11px; font-weight:600; display:block; margin-bottom:10px; }
+.zenith-app .sensitivity>div { display:flex; justify-content:space-between; gap:10px; font-size:10px; color:var(--muted); padding-block:6px; }
+.zenith-app .sensitivity b { color:var(--text); font-size:12px; }
+.zenith-app .input-error { color:#c04735!important; margin-top:8px; font-size:11px; }
+.zenith-app .retry-box { font-size:11px; margin-bottom:16px; }
+.zenith-app .retry-box button { margin-top:8px; }
+.zenith-app .challenge-body { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:2px 24px 18px; }
+.zenith-app .challenge-body>div { display:flex; align-items:center; gap:13px; }
+.zenith-app .challenge-body svg { color:var(--faint); }
+.zenith-app .challenge-quantities span { font-size:10px; color:var(--muted); }
+.zenith-app .challenge-quantities b { display:block; font-size:24px; font-weight:550; color:var(--text); }
+.zenith-app .challenge-panel>p { padding:0 24px 20px; font-size:10px; }
+.zenith-app .toggle-label { display:flex; align-items:center; gap:10px; font-size:11px; color:var(--muted); cursor:pointer; position:relative; white-space:nowrap; }
+.zenith-app .toggle-label input { position:absolute; right:0; width:37px; height:22px; opacity:0; }
+.zenith-app .toggle-track { width:37px; height:22px; border-radius:13px; background:var(--border); padding:3px; transition:background .2s; }
+.zenith-app .toggle-track::after { content:''; display:block; height:16px; width:16px; border-radius:50%; background:var(--surface); box-shadow:0 1px 4px #0002; transition:transform .2s; }
+.zenith-app .toggle-label input:checked+.toggle-track { background:var(--accent); }
+.zenith-app .toggle-label input:checked+.toggle-track::after { transform:translateX(15px); }
+.zenith-app .toggle-label input:focus-visible+.toggle-track { outline:3px solid var(--accent); outline-offset:4px; }
+.zenith-app .weight-cell { min-width:70px; position:relative; padding-bottom:5px; }
+.zenith-app .weight-cell i { display:block; position:absolute; height:3px; bottom:0; background:var(--accent); border-radius:2px; }
+.zenith-app .disclosure { border-top:1px solid var(--border); margin-top:20px; padding-top:14px; font-size:12px; }
+.zenith-app .disclosure summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:15px; color:var(--muted); font-size:11px; }
+.zenith-app .disclosure[open]>summary { margin-bottom:15px; color:var(--text); }
+.zenith-app .disclosure p { margin-bottom:13px; font-size:11px; }
+.zenith-app .disclosure summary::-webkit-details-marker,.zenith-app .download-menu summary::-webkit-details-marker { display:none; }
+.zenith-app .disclosure pre { background:var(--bg); padding:20px; max-height:500px; overflow:auto; border-radius:7px; font-size:10px; }
+.zenith-app .review-intro { display:flex; gap:14px; align-items:center; padding:19px 23px; background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 15%,transparent); border-radius:10px; margin-bottom:24px; }
+.zenith-app .review-intro>svg { color:var(--accent); }
+.zenith-app .review-intro strong { font-size:12px; font-weight:600; }
+.zenith-app .review-intro p { font-size:11px; margin-top:4px; }
+.zenith-app .review-intro>.badge { margin-left:auto; }
+.zenith-app .review-list { display:grid; gap:12px; }
+.zenith-app .review-card { display:flex; align-items:center; gap:23px; border:1px solid var(--border); background:var(--surface); border-radius:10px; padding:24px; }
+.zenith-app .review-rank { font-size:23px; font-weight:500; color:var(--faint); align-self:flex-start; line-height:1.3; }
+.zenith-app .review-content { flex:1; min-width:0; }
+.zenith-app .review-title { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.zenith-app .review-title h2 { font-size:16px; }
+.zenith-app .review-title .small { font-size:9px; }
+.zenith-app .review-content>p { font-size:11px; margin-top:10px; line-height:1.8; }
+.zenith-app .review-matches { display:flex; align-items:center; gap:9px; font-size:10px; color:var(--muted); margin-top:12px; }
+.zenith-app .review-matches>span { color:var(--faint); font-size:9px; }
+.zenith-app .review-order { min-width:135px; }
+.zenith-app .review-order>span,.zenith-app .review-order>small { display:block; color:var(--muted); font-size:9px; }
+.zenith-app .review-order>strong { display:flex; align-items:center; gap:12px; font-size:24px; font-weight:550; }
+.zenith-app .review-order svg { color:var(--faint); }
+.zenith-app .provenance-banner { display:flex; align-items:center; gap:15px; padding:18px 22px; border:1px solid var(--border); background:var(--surface-alt); border-radius:9px; margin-bottom:23px; }
+.zenith-app .provenance-banner>svg { color:var(--accent); }
+.zenith-app .provenance-banner strong { font-size:11px; }
+.zenith-app .provenance-banner p { font-size:10px; margin-top:4px; }
+.zenith-app .evaluation-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:22px; }
+.zenith-app .coverage-bars { display:grid; gap:7px; padding:0 24px; }
+.zenith-app .coverage-bars>div { display:flex; align-items:center; gap:10px; font-size:10px; color:var(--muted); }
+.zenith-app .coverage-bars strong { min-width:45px; text-align:right; color:var(--text); font-weight:500; }
+.zenith-app .coverage-track { position:relative; flex:1; height:6px; border-radius:3px; background:var(--surface-alt); }
+.zenith-app .coverage-track i { display:block; background:var(--accent); opacity:.6; border-radius:3px; height:100%; }
+.zenith-app .coverage-track b { position:absolute; top:-3px; height:12px; width:1px; background:var(--text); }
+.zenith-app .cost-comparison { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; padding:0 24px; }
+.zenith-app .cost-comparison>div { display:flex; flex-direction:column; padding:18px; border-radius:8px; background:var(--surface-alt); }
+.zenith-app .cost-comparison>.preferred { background:var(--accent-soft); }
+.zenith-app .cost-comparison span { font-size:10px; color:var(--muted); }
+.zenith-app .cost-comparison strong { font-size:28px; letter-spacing:-.04em; font-weight:550; margin:6px 0; }
+.zenith-app .cost-comparison small { font-size:9px; color:var(--muted); }
+.zenith-app .metrics-grid.plain { padding:0 24px; margin-bottom:15px; }
+.zenith-app .plain .metric-card { border:0; padding:12px; background:var(--surface-alt); }
+.zenith-app .plain .metric-card strong { font-size:26px; }
+.zenith-app .timeline { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; padding:0 24px 10px; }
+.zenith-app .timeline>div { display:flex; flex-direction:column; position:relative; }
+.zenith-app .timeline-step { color:var(--accent-text); font-size:10px; font-weight:600; margin-bottom:15px; width:28px; height:28px; border-radius:50%; background:var(--accent-soft); display:grid; place-items:center; }
+.zenith-app .timeline strong { font-size:12px; font-weight:550; }
+.zenith-app .timeline>div>span:last-child { font-size:10px; color:var(--muted); }
+.zenith-app .timeline>div:not(:last-child)::after { content:''; position:absolute; top:14px; left:40px; right:0; height:1px; background:var(--border); }
+.zenith-app .limitations { display:flex; align-items:flex-start; gap:13px; padding:23px; background:var(--amber-soft); border:1px solid color-mix(in srgb,var(--amber) 20%,transparent); border-radius:10px; }
+.zenith-app .limitations>svg { color:var(--amber); }
+.zenith-app .limitations h3 { font-size:13px; margin-bottom:8px; }
+.zenith-app .limitations p { font-size:11px; }
+.zenith-app .term-link { display:inline-flex; gap:5px; align-items:center; font-size:inherit; font-weight:inherit; line-height:inherit; color:var(--accent-text); background:none; border:0; border-bottom:1px dotted color-mix(in srgb,var(--accent) 55%,transparent); padding:0; }
+.zenith-app .term-link:hover { color:var(--accent-bright); }
+.zenith-app .inline-help { margin:0 0 23px; padding:14px 18px; border-left:3px solid var(--accent); background:var(--surface); color:var(--muted); font-size:12px; border-radius:0 6px 6px 0; }
+.zenith-app .inline-help strong { color:var(--text); font-weight:550; }
+.zenith-app .learning-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.zenith-app .learning-grid>div { height:100%; }
+.zenith-app .learning-card { width:100%; height:100%; display:block; padding:25px; text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:10px; transition:border-color .2s,transform .2s; }
+.zenith-app .learning-card:hover { border-color:var(--accent); transform:translateY(-3px); }
+.zenith-app .learning-card>svg { color:var(--accent); margin-bottom:22px; }
+.zenith-app .learning-card h2 { font-size:18px; }
+.zenith-app .learning-card p { font-size:12px; margin-top:10px; }
+.zenith-app .learning-card>span { color:var(--accent-text); display:flex; align-items:center; gap:8px; font-size:11px; margin-top:22px; }
+.zenith-app .lesson { max-width:760px; margin:30px auto 60px; }
+.zenith-app .lesson h1 { font-size:48px; margin:16px 0; }
+.zenith-app .lesson-subtitle { font-size:19px; line-height:1.6; }
+.zenith-app .lesson-definition { display:flex; align-items:flex-start; gap:20px; padding:30px 0; border-bottom:1px solid var(--border); margin-top:15px; }
+.zenith-app .lesson-definition svg { color:var(--accent); margin-top:4px; }
+.zenith-app .lesson-definition p { font-size:16px; color:var(--text); line-height:1.9; }
+.zenith-app .lesson-example { padding:27px; background:var(--accent-soft); border-radius:10px; margin:28px 0; }
+.zenith-app .lesson-example p { margin-top:15px; color:var(--text); line-height:1.9; font-size:14px; }
+.zenith-app .lesson>section>h2 { font-size:21px; margin-bottom:15px; }
+.zenith-app .lesson>section>p { font-size:14px; line-height:1.9; }
+.zenith-app .lesson-actions { margin-top:33px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; }
+.zenith-app .lesson-actions>.term-link { font-size:12px; }
+.zenith-app .about-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:24px; margin-bottom:24px; }
+.zenith-app .about-grid .panel { margin:0; }
+.zenith-app .about-grid .panel>p { padding:0 24px 19px; font-size:13px; line-height:1.9; }
+.zenith-app .about-points { display:grid; gap:14px; padding:5px 24px 25px; }
+.zenith-app .about-points>span { display:flex; align-items:center; gap:10px; font-size:12px; }
+.zenith-app .about-points svg { color:var(--accent); }
+.zenith-app .about-grid .panel>.button { margin:0 24px 24px; white-space:normal; }
+.zenith-app .repo-card { display:flex; flex-direction:column; align-items:flex-start; padding:34px; background:var(--accent-soft); border:1px solid color-mix(in srgb,var(--accent) 20%,transparent); border-radius:11px; }
+.zenith-app .repo-card>svg { color:var(--accent); }
+.zenith-app .repo-card h2 { margin:25px 0 14px; font-size:26px; }
+.zenith-app .repo-card p { font-size:13px; margin-bottom:25px; }
+.zenith-app .repo-card>.small { margin-top:10px; }
+.zenith-app .repo-card code { font-size:11px; color:var(--muted); margin-top:25px; }
+.zenith-app .about-bottom { display:flex; align-items:center; justify-content:space-between; gap:20px; font-size:12px; color:var(--muted); }
+/* Keep working copy readable at normal browser zoom, with the same local font everywhere. */
+.zenith-app .navigation button { font-size:12px; }
+.zenith-app .hero-copy>p { font-size:15px; }
+.zenith-app .page-heading p { font-size:14px; }
+.zenith-app .panel-heading p,.zenith-app .product-title p,.zenith-app .penalty-inputs label { font-size:12px; }
+.zenith-app .metric-label,.zenith-app .buy-answer>span,.zenith-app .buy-answer p { font-size:12px; }
+.zenith-app .buy-panel>p,.zenith-app .feature-card p { font-size:13px; }
+.zenith-app .chart-note,.zenith-app .chart-legend,.zenith-app .sensitivity>div { font-size:11px; }
+.zenith-app .review-content>p,.zenith-app .review-intro p,.zenith-app .provenance-banner p { font-size:12px; }
+.zenith-app .table-scroll table { font-size:12px; }
+.zenith-app .table-scroll th { font-size:11px; }
+.zenith-app .table-scroll td strong,.zenith-app .product-link strong { font-size:12px; }
+.zenith-app .limitations p { font-size:12px; }
+@keyframes drift { from { transform:translate(-20px,0) scale(1); } to { transform:translate(35px,40px) scale(1.12); } }
+@keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+.zenith-app[data-motion=off] *,.zenith-app[data-motion=off] *::before,.zenith-app[data-motion=off] *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+@media (prefers-reduced-motion:reduce) { .zenith-app *,.zenith-app *::before,.zenith-app *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+@media (min-width:1600px) { .zenith-app .hero-inner { padding-block:100px; } }
+@media (max-width:1150px) {
+  .zenith-app .topbar-inner { padding-inline:24px; gap:15px; }
+  .zenith-app .navigation button { padding:9px 9px; font-size:10px; }
+  .zenith-app .header-divider { margin:0 4px; }
+  .zenith-app .content-width { width:calc(100% - 60px); }
+  .zenith-app .hero-inner { gap:45px; min-height:590px; }
+  .zenith-app .hero-copy h1 { font-size:50px; }
+  .zenith-app .hero-copy>p { font-size:13px; }
+  .zenith-app .evidence-section { gap:45px; }
+  .zenith-app .results-inner { flex-wrap:wrap; }
+  .zenith-app .review-card { gap:16px; padding:20px; }
+  .zenith-app .review-card>.button { padding:8px 12px; }
+  .zenith-app .evaluation-grid { grid-template-columns:1fr; }
+}
+@media (max-width:930px) {
+  .zenith-app .mobile-menu { display:inline-flex; }
+  .zenith-app .topbar-inner { height:68px; }
+  .zenith-app .navigation { display:none; }
+  .zenith-app .navigation.open { display:flex; flex-direction:column; align-items:stretch; position:absolute; top:68px; right:15px; left:15px; padding:12px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow); }
+  .zenith-app .navigation button { padding:13px; font-size:13px; text-align:left; }
+  .zenith-app .hero-inner { gap:35px; }
+  .zenith-app .hero-copy h1 { font-size:43px; }
+  .zenith-app .hero-actions { flex-direction:column; align-items:flex-start; gap:3px; }
+  .zenith-app .preview-top { padding:18px 16px 0; gap:8px; }
+  .zenith-app .preview-top .product-symbol { display:none; }
+  .zenith-app .floating-buy { right:-7px; padding:12px; }
+  .zenith-app .tiny-pill { display:none; }
+  .zenith-app .feature-card { padding:22px; }
+  .zenith-app .feature-card h3 { font-size:17px; }
+  .zenith-app .section-heading h2,.zenith-app .evidence-section h2 { font-size:33px; }
+  .zenith-app .studio-main { grid-template-columns:1fr; }
+  .zenith-app .buy-panel { display:block; }
+  .zenith-app .review-card { flex-wrap:wrap; }
+  .zenith-app .review-content { flex-basis:calc(100% - 70px); }
+  .zenith-app .review-order { margin-left:43px; margin-right:auto; }
+  .zenith-app .about-grid { grid-template-columns:1fr; }
+  .zenith-app .learning-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:680px) {
+  .zenith-app .content-width { width:calc(100% - 36px); }
+  .zenith-app .topbar-inner { padding-inline:18px; }
+  .zenith-app .brand>span { font-size:15px; }
+  .zenith-app .brand small { font-size:6px; }
+  .zenith-app .brand { gap:7px; }
+  .zenith-app .header-actions { gap:1px; }
+  .zenith-app .header-divider,.zenith-app .environment-badge { display:none; }
+  .zenith-app .data-status { font-size:9px; gap:8px; padding-inline:10px; flex-wrap:wrap; }
+  .zenith-app .data-status button { font-size:9px; }
+  .zenith-app .hero-inner { grid-template-columns:1fr; padding-block:45px 40px; gap:50px; }
+  .zenith-app .hero-copy h1 { font-size:48px; }
+  .zenith-app .hero-copy>p { font-size:13px; max-width:380px; }
+  .zenith-app .hero-actions { flex-direction:row; align-items:center; gap:3px; }
+  .zenith-app .hero-actions>.button { padding-inline:13px; font-size:11px; }
+  .zenith-app .hero-visual { margin:0 12px; }
+  .zenith-app .floating-evidence { left:-10px; }
+  .zenith-app .preview-orbit { inset:-15px -10px 2px; }
+  .zenith-app .preview-top .product-symbol { display:flex; }
+  .zenith-app .hero-bottom { font-size:8px; padding-bottom:17px; gap:15px; }
+  .zenith-app .hero-bottom>span:nth-child(2) { display:none; }
+  .zenith-app .stats-section { grid-template-columns:repeat(2,1fr); gap:25px 0; padding-block:28px; }
+  .zenith-app .stats-section>div:nth-child(2) .landing-stat { border-right:0; }
+  .zenith-app .landing-stat strong { font-size:29px; }
+  .zenith-app .method-section { padding-block:55px; }
+  .zenith-app .feature-grid { grid-template-columns:1fr; gap:14px; }
+  .zenith-app .feature-top { margin-bottom:20px; }
+  .zenith-app .feature-card p { font-size:13px; }
+  .zenith-app .evidence-section { grid-template-columns:1fr; gap:30px; padding-block:5px 50px; }
+  .zenith-app .example-card.fragile { margin-left:12px; }
+  .zenith-app .example-card { padding:20px; }
+  .zenith-app .results-strip { padding-bottom:40px; }
+  .zenith-app .results-inner { padding:25px; gap:23px; }
+  .zenith-app .result-compare { width:100%; justify-content:space-between; }
+  .zenith-app .final-cta { flex-direction:column; align-items:flex-start; gap:25px; padding:28px; }
+  .zenith-app .final-cta h2 { font-size:29px; }
+  .zenith-app .landing-footer,.zenith-app .workspace-footer { flex-wrap:wrap; justify-content:flex-start; gap:14px 22px; padding-block:25px; }
+  .zenith-app .landing-footer>span:nth-child(2) { order:3; width:100%; font-size:9px; }
+  .zenith-app .workspace { padding-top:28px; }
+  .zenith-app .page-heading { align-items:flex-start; flex-direction:column; gap:17px; }
+  .zenith-app .page-heading h1 { font-size:28px; }
+  .zenith-app .page-heading p { font-size:12px; }
+  .zenith-app .download-popover { right:auto; left:0; }
+  .zenith-app .metrics-grid { grid-template-columns:1fr; gap:11px; }
+  .zenith-app .metric-card { padding:17px 20px; }
+  .zenith-app .metric-card>strong { font-size:29px; margin:3px 0; }
+  .zenith-app .panel-heading { flex-wrap:wrap; padding:20px 18px; }
+  .zenith-app .panel-heading>.select-field { width:100%; }
+  .zenith-app .table-tools { padding-inline:18px; }
+  .zenith-app .table-tools>.small { display:none; }
+  .zenith-app th,.zenith-app td { padding:12px 16px; }
+  .zenith-app .product-header { flex-direction:column; align-items:flex-start; gap:18px; }
+  .zenith-app .product-header>.select-field { width:100%; }
+  .zenith-app .product-title h2 { font-size:20px; }
+  .zenith-app .product-title p { font-size:10px; }
+  .zenith-app .forecast-chart { height:250px; }
+  .zenith-app .chart-compact { height:180px; }
+  .zenith-app .challenge-body { flex-direction:column; align-items:flex-start; gap:20px; }
+  .zenith-app .challenge-quantities { width:100%; justify-content:space-between; }
+  .zenith-app .panel>.chart-note,.zenith-app .panel>.disclosure { margin-inline:18px; }
+  .zenith-app .review-intro { align-items:flex-start; flex-wrap:wrap; padding:18px; }
+  .zenith-app .review-intro>div { flex:1; }
+  .zenith-app .review-intro>.badge { margin-left:36px; }
+  .zenith-app .review-card { padding:19px; gap:15px; }
+  .zenith-app .review-rank { font-size:20px; }
+  .zenith-app .review-order { margin-left:0; }
+  .zenith-app .review-matches { flex-wrap:wrap; }
+  .zenith-app .review-matches>span { width:100%; }
+  .zenith-app .cost-comparison { grid-template-columns:1fr; }
+  .zenith-app .timeline { grid-template-columns:repeat(2,1fr); gap:20px; }
+  .zenith-app .timeline>div:nth-child(2)::after { display:none; }
+  .zenith-app .learning-grid { grid-template-columns:1fr; gap:14px; }
+  .zenith-app .lesson { margin-top:25px; }
+  .zenith-app .lesson h1 { font-size:36px; }
+  .zenith-app .lesson-subtitle { font-size:16px; }
+  .zenith-app .lesson-definition { gap:13px; }
+  .zenith-app .lesson-definition p { font-size:14px; }
+  .zenith-app .lesson-example { padding:20px; }
+  .zenith-app .repo-card { padding:25px; }
+  .zenith-app .about-bottom { flex-direction:column; align-items:flex-start; }
+  .zenith-app .about-bottom>span { line-height:2.4; }
+}

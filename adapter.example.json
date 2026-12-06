@@ -1,0 +1,13 @@
+{
+  "files": {
+    "historical_skus": "historical_skus.csv",
+    "historical_sales": "historical_sales.csv",
+    "new_skus": "new_skus.csv"
+  },
+  "columns": {
+    "historical_skus": {},
+    "historical_sales": {},
+    "new_skus": {}
+  },
+  "store_aggregation": "sum_units_min_availability"
+}

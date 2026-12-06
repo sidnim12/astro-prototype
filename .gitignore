@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.streamlit/
+outputs/
+data/synthetic/
+pytest-cache-files-*/
+.test_tmp/

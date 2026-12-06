@@ -1,0 +1,19 @@
+{
+  "k": 12,
+  "nominal_coverage": 0.9,
+  "min_calibration": 30,
+  "shortage_cost": 1.0,
+  "leftover_cost": 1.0,
+  "distance_epsilon": 1e-9,
+  "weights": {
+    "category": 3.0,
+    "subcategory": 3.0,
+    "material": 1.0,
+    "colour": 0.5,
+    "price_band": 1.0,
+    "brand_tier": 1.0,
+    "price": 1.0,
+    "planned_marketing": 1.0,
+    "launch_month": 2.0
+  }
+}

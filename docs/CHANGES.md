@@ -20,7 +20,7 @@
 
 | File | Purpose |
 |---|---|
-| `app_plus.py` | Dashboard for the full model |
+| `app_plus.py`, `.streamlit/config.toml` | Dashboard for the full model, and its theme |
 | `evaluate.py` | Scores the synthetic run against its hidden actuals |
 | `package_submission.py`, `SUBMISSION_README.md` | Builds the submission zip and the README that goes inside it |
 | `pick_demo.py` | Picks 3 example products for a live demo |

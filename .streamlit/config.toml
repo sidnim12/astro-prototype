@@ -1,0 +1,6 @@
+[theme]
+# One accent, shared with the forecast line in the charts.
+primaryColor = "#3b82f6"
+
+[client]
+toolbarMode = "minimal"

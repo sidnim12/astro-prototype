@@ -15,7 +15,7 @@ A buyer has 150 new products about to launch. For each one, Zenith answers four 
 
 Built for problem RT-04 of the Zenith 2K26 hackathon. It runs on the organisers' data pack and on our own synthetic data.
 
-![Batch view: 150 new products with 8-week forecasts, ranges and buy quantities](docs/assets/screenshots/dashboard-batch.png)
+![Buy plan: 150 new products with 8-week forecasts, ranges and buy quantities](docs/assets/screenshots/dashboard-batch.png)
 
 ## Results
 

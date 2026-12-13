@@ -43,13 +43,13 @@ The official score combines forecast error (60%), range coverage against the 80%
 
 ```mermaid
 flowchart LR
-    A[Product attributes] --> B[5 most similar<br/>past launches]
-    B --> C[CatBoost predicts<br/>8-week total]
-    B --> D[Weekly shape<br/>+ festival lifts]
-    C --> E[Weekly forecast<br/>+ growth correction]
+    A[Attributes] --> B[5 most similar<br/>past launches]
+    B --> C[CatBoost:<br/>8-week total]
+    B --> D[Weekly shape<br/>+ festivals]
+    C --> E[Weekly<br/>forecast]
     D --> E
-    E --> F[80% range<br/>conformal]
-    F --> G[Buy quantity<br/>packs of 6]
+    E --> F[80% range]
+    F --> G[Buy in<br/>packs of 6]
     E --> H[Drivers and<br/>watchlist]
 ```
 

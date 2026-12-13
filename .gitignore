@@ -7,3 +7,8 @@ outputs/
 data/synthetic/
 pytest-cache-files-*/
 .test_tmp/
+data/rt04/
+dist/
+data/
+.impeccable/
+data_generator/*.csv

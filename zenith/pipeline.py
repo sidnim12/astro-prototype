@@ -142,7 +142,10 @@ def evaluate_saved_actuals(dataset, output, actuals_path):
     if hashlib.sha256(paths["forecasts"].read_bytes()).hexdigest() != metrics["forecast_sha256"]:
         raise ValueError("Forecast file changed after saving metrics")
     # Labels are deliberately opened only after persisted forecast checks above.
-    sales = weekly_sales(pd.read_csv(actuals_path, dtype={"sku_id": str}), dataset.new)
+    raw = pd.read_csv(actuals_path, dtype={"sku_id": str})
+    if "units" not in raw.columns and "actual_units" in raw.columns:
+        raw = raw.rename(columns={"actual_units": "units"})
+    sales = weekly_sales(raw, dataset.new)
     actual, audit = first_eight(sales, dataset.new)
     if len(actual) != len(dataset.new):
         raise ValueError(f"Evaluation actuals incomplete: {audit['excluded_skus']}")

@@ -62,3 +62,5 @@ These are assumptions, not learned values: ₹ per unit, stock-out cost / leftov
 | Premium | 2,250 | 360 |
 
 A reorder unit costs an extra 25% of the leftover cost and arrives at the start of week 3. Unmet demand is lost.
+
+The two-step plan simulates demand by replaying past forecast errors (week 1 and weeks 2–8), each scaled to the product's own uncertainty. Each past error is capped at the median ± 3 robust standard deviations. Without the cap, one past product with a very narrow range produced scenarios of 10,000× the forecast on the organisers' data, and the expected two-step cost came out 10× the one-shot cost.

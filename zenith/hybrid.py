@@ -653,6 +653,7 @@ def run_backtest(data_dir, output, workers=6, boundaries=None):
     report["freeze_date"] = split["test_start"]
     report["boundaries"] = {k_: split[k_] for k_ in ("tune_start", "calibration_start", "test_start", "test_end")}
     report["data_source"] = ds.manifest["data_source"]
+    report["data_dir"] = Path(data_dir).as_posix()
     # Per-SKU test predictions, so a mixed-source backtest can be scored per source afterwards.
     pd.DataFrame([{"sku_id": s, "launch_week": w + 1, "actual": actual[i, w], "chosen": point[i, w],
                    "knn_plain": plain[s]["point"][w], "category_average": plain[s]["baseline"][w]}

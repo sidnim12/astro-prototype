@@ -16,6 +16,7 @@ import numpy as np
 from .hybrid import COSTS, COVERAGE, PACK
 
 PREMIUM, ARRIVAL = 0.25, 3
+PAIR_CAP = 3          # scenario errors capped at median +/- 3 robust SDs
 Q0_GRID = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)
 _ZC = NormalDist().inv_cdf(.5 + COVERAGE / 2)
 
@@ -30,7 +31,13 @@ class WeekOneUpdate:
     """log1p(rest) - prior = a + b * (log1p(week-1) - prior week-1) + noise; noise sd scales with the SKU's spread."""
 
     def __init__(self, a, b, sd, pairs):
-        self.a, self.b, self.sd, self.pairs = float(a), float(b), float(sd), np.asarray(pairs, float)
+        self.a, self.b, self.sd = float(a), float(b), float(sd)
+        p = np.asarray(pairs, float)
+        # Cap each error at median +/- 3 robust SDs. A past SKU with a tiny spread can give a scale-free error of 9+,
+        # which on a wide-spread SKU becomes a scenario of 10,000x the forecast and swamps the expected cost.
+        med = np.median(p, axis=0)
+        mad = 1.4826 * np.median(np.abs(p - med), axis=0)
+        self.pairs = np.clip(p, med - PAIR_CAP * mad, med + PAIR_CAP * mad)
 
     @classmethod
     def fit(cls, rows, actual, spreads):
@@ -55,7 +62,7 @@ class WeekOneUpdate:
 
     def to_dict(self):
         return {"a": self.a, "b": self.b, "sd_per_spread": self.sd, "pairs": len(self.pairs),
-                "premium_x_leftover_cost": PREMIUM, "reorder_arrives_week": ARRIVAL}
+                "premium_x_leftover_cost": PREMIUM, "reorder_arrives_week": ARRIVAL, "pair_cap_robust_sd": PAIR_CAP}
 
 
 def simulate(q0, d, c, band, upd, s_total, premium=None, arrival=None):

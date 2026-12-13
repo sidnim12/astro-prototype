@@ -22,13 +22,19 @@ if not (output / "orders_plus.csv").exists():
     st.stop()
 
 
+def data_dir(report):
+    """Folder with new_skus.csv: ZENITH_DATA_DIR, else the one backtest-plus recorded, else data/rt04."""
+    d = Path(os.environ.get("ZENITH_DATA_DIR") or report.get("data_dir") or "data/rt04")
+    return d if d.is_absolute() or d.exists() else Path(__file__).resolve().parent / d
+
+
 @st.cache_data
 def load(directory, stamp):
     root = Path(directory)
     t = {n: pd.read_csv(root / f"{n}.csv", dtype={"sku_id": str})
          for n in ("forecasts_plus", "orders_plus", "allocation", "drivers", "watchlist")}
-    t["new_skus"] = pd.read_csv(root.parent.parent / "data" / "rt04" / "new_skus.csv", dtype={"sku_id": str})
     report = json.loads((root / "plus_backtest.json").read_text())
+    t["new_skus"] = pd.read_csv(data_dir(report) / "new_skus.csv", dtype={"sku_id": str})
     wi = root / "whatif.csv"
     t["whatif"] = pd.read_csv(wi, dtype={"sku_id": str}) if wi.exists() else None
     ev = root / "new_batch_evaluation.json"

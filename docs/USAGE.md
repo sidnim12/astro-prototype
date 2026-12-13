@@ -74,7 +74,14 @@ The first `backtest-plus` takes about 10 minutes on 7 worker processes. Later ru
 .\.venv\Scripts\python.exe -m streamlit run app_plus.py
 ```
 
-The dashboard reads `outputs/rt04_plus` by default. To read another run, set `ZENITH_PLUS_DIR`. It always reads product attributes from `data/rt04/new_skus.csv`, so it shows only the synthetic run correctly for now.
+The dashboard reads `outputs/rt04_plus` by default. To open the run on the organisers' data:
+
+```powershell
+$env:ZENITH_PLUS_DIR = "outputs/official_plus"
+.\.venv\Scripts\python.exe -m streamlit run app_plus.py
+```
+
+Product attributes come from the data folder that `backtest-plus` recorded in `plus_backtest.json`. Set `ZENITH_DATA_DIR` to override it.
 
 ## Submission zip
 

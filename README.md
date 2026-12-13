@@ -37,7 +37,7 @@ The official score combines forecast error (60%), range coverage against the 80%
 | ![Budget limit: packs go where they save the most expected cost](docs/assets/screenshots/dashboard-budget.png) | ![Watchlist of products to check after launch](docs/assets/screenshots/dashboard-watchlist.png) |
 | **Budget limit.** With less money than the ideal buy, packs go where they save the most expected cost. That beats cutting every product equally. | **Watchlist.** Products most likely to be off, each with a reason. |
 
-<sub>Screenshots show the synthetic-data run.</sub>
+<sub>Screenshots show the run on the organisers' data.</sub>
 
 ## How it works
 
@@ -104,6 +104,5 @@ docs/                method, usage, experiments, change log
 
 ## Known limitations
 
-- The dashboard reads product attributes from `data/rt04/`, so it shows only the synthetic run correctly. Pointing it at the organisers' run gives an empty product table.
 - The ranges catch 75.8% of real sales on the practice set, short of the 80% target, and range tightness is the weakest part of the score.
 - Buying costs per price band are assumptions, not learned values. They are listed in [docs/METHOD.md](docs/METHOD.md#buying-costs).
